@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylesheet/out.css">
+</head>
+
+<body class="min-h-screen flex justify-center items-center flex-col
+bg-gradient-to-br from-[#1A0A00] via-[#2a0f0a] to-black font-[Vazirmatn] bg-gradient-to-br from-[#1A0A00] via-[#2a0f0a] to-black ">
+    <div class="w-[90%] max-w-md text-center  ">
+        <h2 class="tit text-amber-200 font-[Lalezar] text-3xl text-[#E8C96A] ">فال حافظ</h2>
+        <h3 class="name text-[#a7a19d] text-3xl mt-1 ">لسان الغیب شیرازی</h3>
+        <button id="btnFal" class="bg-[#671010a4] text-amber-100 mt-7  border-2 border-amber-200  rounded-xl hover:scale-105 transition transform duration-200 shadow-lg  px-6 py-2">فال بگیر</button>
+
+    </div>
+
+
+    <div id="result" class="w-[90%] hidden max-w-md  mt-7 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center shadow-xl min-h-[150px]">
+        <p id="poemTitle" class="text-xl font-bold text-[#E8C96A]"></p>
+        <p id="poemLines" class="leading-8 text-gray-100 "></p>
+        <p id="poemTafsir" class="text-sm text-gray-400 mt-4"></p>
+    </div>
+</body>
+<script>
+    const btn = document.getElementById('btnFal')
+    const rsult = document.getElementById('result')
+    const poemTitle = document.getElementById('poemTitle')
+    const poemLines = document.getElementById('poemLines')
+    const poemTafsir = document.getElementById('poemTafsir')
+    btn.addEventListener('click', () => {
+    rsult.style.display='block'
+    poemTitle.innerText = 'ای حافظ شیرازی تو محرم هر رازی'
+    poemLines.innerText = ''
+    poemTafsir.innerText = ''
+
+    rsult.classList.add('opacity-50')
+
+    const xhr = new XMLHttpRequest()
+
+    xhr.onreadystatechange = function () {
+
+        if (this.readyState == 4 && this.status == 200) {
+
+            setTimeout(() => {
+
+                const poems = JSON.parse(this.responseText)
+                const random = Math.floor(Math.random() * poems.length)
+                const poem = poems[random]
+
+                poemTitle.innerText = poem.title
+                poemLines.innerHTML = poem.lines.join('<br>')
+                poemTafsir.innerText = poem.tafsir
+
+                rsult.classList.remove('opacity-50')
+
+            }, 500)
+        }
+    }
+
+    xhr.open('GET', 'hafez.txt')
+    xhr.send()
+})
+
+
+
+</script>
+
+</html>
+<!-- npx @tailwindcss/cli -i ./src/stylesheet/master.css -o ./src/stylesheet/out.css --watch -->
